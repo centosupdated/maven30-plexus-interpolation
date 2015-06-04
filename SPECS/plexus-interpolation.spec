@@ -4,7 +4,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        1.15
-Release:        8.6%{?dist}
+Release:        8.9%{?dist}
 Summary:        Plexus Interpolation API
 
 License:        ASL 2.0 and ASL 1.1 and MIT
@@ -13,8 +13,8 @@ Source0:        https://github.com/sonatype/%{pkg_name}/archive/%{pkg_name}-%{ve
 
 BuildArch: noarch
 
-BuildRequires: %{?scl_prefix}junit
-BuildRequires: %{?scl_prefix}maven-local
+BuildRequires: %{?scl_prefix_java_common}junit
+BuildRequires: %{?scl_prefix_java_common}maven-local
 BuildRequires: %{?scl_prefix}maven-resources-plugin
 BuildRequires: %{?scl_prefix}maven-compiler-plugin
 BuildRequires: %{?scl_prefix}maven-jar-plugin
@@ -54,10 +54,21 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/plexus
+%dir %{_javadir}/plexus
 
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Fri Jan 16 2015 Michal Srb <msrb@redhat.com> - 1.15-8.9
+- Fix directory ownership
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 1.15-8.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 1.15-8.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.15-8.6
 - Mass rebuild 2014-05-26
 
